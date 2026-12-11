@@ -1,0 +1,300 @@
+work_id,title,hand_label,predicted,p_angst,p_character-focused,p_comedy,p_conflict,p_family,p_romance
+50080204,We Were Just Children,character-focused,romance,0.1297,0.1016,0.0674,0.196,0.0441,0.4612
+47026489,Shadows Among the Bones,conflict,angst,0.5343,0.0715,0.0567,0.1928,0.0391,0.1057
+43937202,An Invitation,comedy,romance,0.0477,0.0156,0.0269,0.0189,0.0338,0.857
+31653551,it all just fades away,romance,angst,0.4443,0.0357,0.3064,0.0597,0.0475,0.1064
+15701313,Library,character-focused,romance,0.0273,0.121,0.224,0.0263,0.0156,0.5859
+34484290,Slow Dancing,comedy,romance,0.0103,0.012,0.4288,0.0087,0.0137,0.5265
+23689690,Brothers and Sacrifice,angst,comedy,0.0739,0.0247,0.4576,0.0159,0.1228,0.3051
+69131731,I am Here,romance,romance,0.1367,0.0598,0.0445,0.0304,0.0988,0.6297
+47074066,Superposition,romance,romance,0.1255,0.0733,0.0483,0.0109,0.0507,0.6913
+8199340,Animal Instinct,comedy,romance,0.148,0.1012,0.276,0.0403,0.1357,0.2989
+14434860,Harmony at Hogwarts,comedy,comedy,0.0475,0.0748,0.4486,0.0326,0.0318,0.3646
+55579834,Almost Love (But It Could Be Love),romance,angst,0.3788,0.0461,0.3321,0.083,0.0587,0.1013
+27578549,Old Magic,family,romance,0.0977,0.0164,0.0342,0.0082,0.0087,0.8347
+70034476,serendipity 2.0,romance,romance,0.0231,0.0046,0.0223,0.0025,0.0059,0.9415
+65220238,Clever,comedy,romance,0.0115,0.0107,0.1073,0.0525,0.0203,0.7977
+24343072,Born in the Dark,conflict,romance,0.1553,0.0548,0.0658,0.0342,0.1436,0.5464
+21784444,Forever,family,comedy,0.2861,0.0327,0.4332,0.0153,0.1108,0.122
+8218750,A Daughter's Gift,romance,romance,0.0321,0.0499,0.379,0.0082,0.0644,0.4663
+29887080,"leave it all behind, and there is happiness",angst,angst,0.4912,0.1251,0.0216,0.0121,0.0439,0.306
+12419142,The Butterflies within the Hurricane,angst,angst,0.552,0.088,0.0878,0.0854,0.0864,0.1003
+4251465,too much to lose,character-focused,comedy,0.1616,0.0499,0.341,0.0954,0.0326,0.3195
+45940552,Something Magical,comedy,family,0.154,0.0592,0.0951,0.0941,0.3929,0.2048
+54229522,By Any Other Name,romance,romance,0.1934,0.0318,0.1596,0.021,0.0779,0.5164
+27060604,justifiably petty,comedy,comedy,0.0706,0.0649,0.5752,0.0858,0.0381,0.1654
+173513,Mrs. Longbottom vs. Mrs. Longbottom,family,family,0.144,0.1534,0.0691,0.1053,0.2962,0.2321
+85108971,Helen Granger's Library Trip,romance,romance,0.0512,0.0299,0.0583,0.0478,0.0458,0.767
+42515220,Anniversary Party,comedy,romance,0.0083,0.0045,0.1166,0.0159,0.0075,0.8472
+27891181,Changes,romance,romance,0.0431,0.0248,0.105,0.012,0.0169,0.7982
+48562915,Someone's Night,romance,romance,0.0392,0.0364,0.2099,0.0359,0.0334,0.6453
+72744281,Almost,angst,angst,0.7759,0.0141,0.0459,0.0543,0.0273,0.0826
+24622093,Both of Them,romance,romance,0.3705,0.0044,0.1061,0.0196,0.0161,0.4834
+78376596,"Call “Voldemort"" for assistance",comedy,romance,0.1571,0.1024,0.2293,0.1232,0.0644,0.3237
+47151328,"You're a Dream, Harry Potter",romance,romance,0.0927,0.0192,0.3565,0.0385,0.0153,0.4778
+34943152,Cowboy Like me,romance,romance,0.1521,0.0219,0.0967,0.0366,0.0379,0.6547
+6055417,What Awaits Both of Us,conflict,romance,0.1014,0.0173,0.127,0.0302,0.0648,0.6593
+53641642,The Potion Master’s Heart,romance,romance,0.0311,0.0116,0.0654,0.012,0.0139,0.8661
+38409154,Of Burnt Cashmere's Smell,comedy,comedy,0.0531,0.0265,0.5484,0.0651,0.0349,0.2719
+60731698,My Hand Was the One You Reached For (All Throughout the Great War),character-focused,angst,0.6016,0.0185,0.1643,0.0551,0.0534,0.1069
+50246827,Alternate Sectumsempra Scene one-shot,angst,romance,0.0851,0.0121,0.0689,0.0193,0.0075,0.807
+55795528,ᴅʀᴜɢɢᴇᴅ ʙʏ ʏᴏᴜ ||ꜱᴇʙᴀꜱᴛɪᴀɴ ꜱᴀʟʟᴏᴡ||,romance,romance,0.0343,0.0618,0.125,0.0172,0.061,0.7007
+46256635,I Wish She Was You | Sebastian Sallow x Reader,angst,romance,0.1351,0.0655,0.0194,0.0435,0.0516,0.6848
+8186522,Threw You the Obvious,angst,romance,0.198,0.0415,0.1042,0.0752,0.0792,0.5018
+55397389,"But Ginny, I Love Him",romance,romance,0.0824,0.0573,0.2279,0.0824,0.0288,0.5212
+46548175,Thunder,romance,romance,0.2141,0.0106,0.0142,0.0116,0.058,0.6914
+440357,Remember When...,angst,angst,0.7899,0.0198,0.016,0.0231,0.0941,0.0571
+27961793,Bonds Build Trust,angst,angst,0.2887,0.0861,0.0471,0.1473,0.2299,0.2009
+18880018,Arms Without Feathers,romance,romance,0.046,0.0388,0.1221,0.0334,0.0622,0.6976
+90968731,A Small Thing,romance,romance,0.0633,0.011,0.0982,0.0378,0.0894,0.7002
+39132924,Never Alone Again,romance,romance,0.0948,0.0161,0.0614,0.0115,0.058,0.7581
+14536077,Stormy,family,comedy,0.2395,0.0392,0.524,0.0287,0.0973,0.0713
+12408723,It Must Have Been Something I Ate,comedy,comedy,0.1168,0.0267,0.6877,0.0306,0.044,0.0942
+80740306,Summertime,angst,angst,0.5967,0.0083,0.0268,0.0169,0.0292,0.3221
+20264197,Rose-Colored Boy(s),comedy,romance,0.0673,0.0053,0.0458,0.0102,0.0134,0.858
+8256151,"Soulmate AU, Dramione",romance,romance,0.1044,0.0555,0.3154,0.0662,0.0346,0.4239
+48048079,Love,romance,comedy,0.2251,0.0332,0.3544,0.0138,0.0357,0.3378
+17324828,Black Ties,angst,romance,0.3694,0.0579,0.0758,0.0198,0.0286,0.4485
+13147929,Lowering the Veil,angst,angst,0.7215,0.0188,0.1038,0.0487,0.0618,0.0454
+7109758,Fire and Rain,romance,romance,0.2833,0.0847,0.0454,0.0467,0.0573,0.4825
+1676447,imbroglio,character-focused,romance,0.1714,0.0207,0.112,0.0633,0.0411,0.5915
+45574945,We’ll Meet Again,angst,angst,0.6214,0.0089,0.0875,0.0269,0.031,0.2244
+85316821,Catch their heart!,romance,romance,0.0946,0.0553,0.2242,0.0483,0.0351,0.5425
+43824396,but I felt it when I passed you,family,romance,0.1167,0.0889,0.1594,0.0555,0.0793,0.5002
+81706421,Illuminations,family,romance,0.0258,0.0778,0.081,0.1547,0.1059,0.5548
+12409671,Yesterday,angst,angst,0.3483,0.0783,0.1451,0.0124,0.1499,0.266
+19356070,The Kissing Booth,character-focused,romance,0.0409,0.0284,0.1947,0.0285,0.0422,0.6654
+61189120,Cat in a (Santa) Hat,conflict,conflict,0.1638,0.0714,0.2035,0.3198,0.127,0.1145
+65597632,the chance life gave me,angst,romance,0.0494,0.0162,0.039,0.0146,0.1248,0.756
+53503891,The Loony and the Weasel,family,comedy,0.029,0.0394,0.504,0.0117,0.039,0.3769
+16181498,Insomnia,angst,romance,0.122,0.0161,0.2715,0.0539,0.0142,0.5222
+13987407,"To the Chaotic Mind, Death is a Homecoming",angst,angst,0.4645,0.0302,0.101,0.0554,0.1423,0.2066
+2694320,Banana Pancakes,family,romance,0.1574,0.0249,0.1444,0.0364,0.1135,0.5233
+23350021,Lone Wolf No More,family,romance,0.2322,0.0522,0.1751,0.0204,0.2102,0.3099
+55433281,Guilty as Sin,comedy,romance,0.1331,0.0061,0.1129,0.0215,0.0197,0.7067
+27751294,Late Nights and Candlelights,angst,romance,0.2244,0.0255,0.2016,0.008,0.0472,0.4932
+388385,Of Love and Hatred,conflict,angst,0.4888,0.0845,0.0061,0.2086,0.1428,0.0693
+64142722,Moon or Date?,comedy,romance,0.1707,0.1439,0.142,0.0202,0.0717,0.4514
+15512187,Hereditary,romance,romance,0.209,0.0337,0.0953,0.043,0.2854,0.3335
+12418575,HUFFLEPUFF,character-focused,romance,0.1314,0.1276,0.15,0.1562,0.1252,0.3096
+2168958,Promises,angst,romance,0.1359,0.0214,0.2954,0.0111,0.0159,0.5203
+30861182,North Tower,angst,romance,0.2601,0.0234,0.2572,0.0196,0.055,0.3847
+76667156,Wild Eyed Boy from Grimmauld Place,angst,angst,0.6602,0.0546,0.0076,0.1237,0.1036,0.0503
+30974879,Meet My Crazy Family,family,romance,0.1396,0.0181,0.2152,0.024,0.1316,0.4715
+48581287,Alors On Danse - Une Valse à Mille Temps,romance,romance,0.0514,0.0305,0.3487,0.0259,0.0216,0.5219
+48548899,Our Stop,angst,romance,0.1235,0.0153,0.044,0.0044,0.0386,0.7741
+42355083,les mots bleus,romance,angst,0.4884,0.0221,0.0986,0.0255,0.0391,0.3262
+61552417,Have yourself a merry little Christmas Eve,family,romance,0.1044,0.0133,0.0676,0.0385,0.0793,0.697
+8219555,"What Is, And What Should Never Be",character-focused,character-focused,0.2893,0.3094,0.0386,0.1347,0.0738,0.154
+46657114,WIzards Who Play With Time,character-focused,conflict,0.0938,0.0441,0.1519,0.3439,0.1534,0.2129
+12401205,Funeral For a Friend,angst,romance,0.117,0.021,0.0851,0.0319,0.0444,0.7006
+78773431,The Paths Not Taken,angst,angst,0.6973,0.0752,0.0338,0.0989,0.0224,0.0723
+61053355,Masked Hearts,romance,character-focused,0.1825,0.2644,0.0718,0.2062,0.0638,0.2113
+47260537,High Infidelity,comedy,romance,0.1518,0.0146,0.0107,0.0122,0.0275,0.7832
+40895394,Hot Chocolate and Marmalade,family,romance,0.037,0.0081,0.0994,0.0094,0.009,0.8371
+38863899,Bástom,comedy,angst,0.5207,0.0486,0.1381,0.0863,0.0991,0.1073
+65630575,Trapped,romance,comedy,0.2517,0.0251,0.5419,0.087,0.0393,0.055
+31306577,i gave so many signs,romance,angst,0.4609,0.0456,0.0886,0.0465,0.0419,0.3165
+12410142,Who'd have thought cake could be so confusing,romance,romance,0.0186,0.0267,0.4552,0.0098,0.0232,0.4666
+19825141,The Obligatory Diner AU,romance,romance,0.0388,0.0071,0.1074,0.0114,0.0328,0.8025
+7339285,Canis Majoris,angst,angst,0.4663,0.0705,0.0663,0.0239,0.1524,0.2207
+88682326,Through His Stomach,conflict,romance,0.0858,0.0158,0.0476,0.0206,0.0515,0.7787
+64810441,unavoidable [fa]t[e].,family,angst,0.2789,0.0423,0.1456,0.0643,0.2763,0.1925
+41952921,Six long weeks in detention,comedy,comedy,0.2413,0.0852,0.3189,0.0503,0.0255,0.2789
+47519044,Freckled Serotonin,romance,romance,0.0259,0.0058,0.0347,0.0082,0.0254,0.8999
+30784925,Peeling Pieces From My Heart,family,angst,0.4243,0.0236,0.2637,0.048,0.0654,0.175
+14586183,Come a Little Closer,comedy,romance,0.035,0.0054,0.3431,0.013,0.0169,0.5865
+24221239,Drunk in Love and Wine,comedy,romance,0.1045,0.0231,0.0433,0.0187,0.1408,0.6695
+63075673,Marshmallows,family,angst,0.4764,0.03,0.1896,0.0495,0.1393,0.1152
+48298957,Why didn’t I just pick dare?,romance,romance,0.0593,0.0181,0.0402,0.0055,0.0549,0.8221
+57634033,Believe,comedy,romance,0.1909,0.0245,0.2465,0.0205,0.1455,0.3722
+12404256,Boiling the Tarts,comedy,romance,0.0922,0.0216,0.1415,0.0197,0.0387,0.6864
+7698220,The 12 Step Program,character-focused,romance,0.3244,0.0847,0.079,0.0172,0.0282,0.4664
+43965102,The Waiting Room,conflict,angst,0.8399,0.0196,0.0232,0.0653,0.0123,0.0397
+28636137,Recognition,romance,romance,0.2211,0.0108,0.1775,0.0208,0.0646,0.5051
+19471993,Ray,romance,romance,0.316,0.046,0.0903,0.0628,0.0691,0.4157
+36658261,I bet you think about me,angst,angst,0.9067,0.0095,0.0011,0.0223,0.0081,0.0523
+26784361,The Uninvited Guest,angst,angst,0.5552,0.0248,0.0374,0.0524,0.0729,0.2573
+30386415,Changing the locks,character-focused,comedy,0.0551,0.0194,0.5162,0.0158,0.0508,0.3427
+68994421,Anony-fucking-mous,romance,romance,0.0372,0.037,0.211,0.0091,0.0117,0.6939
+91625526,New Beginnings,angst,romance,0.0631,0.0274,0.0283,0.0222,0.0326,0.8265
+58684021,Recoil (I believe in you even if you need to),angst,romance,0.1948,0.0111,0.2067,0.0208,0.0278,0.5388
+52234648,"Sharp Tongue, Baby I'm sorry",angst,angst,0.5068,0.0062,0.165,0.0157,0.0088,0.2975
+2398961,A Day At The Zoo,family,romance,0.1071,0.0182,0.2629,0.0131,0.0913,0.5075
+51274711,Family Costumes,comedy,romance,0.0587,0.0323,0.0459,0.0129,0.3931,0.457
+76394426,Booth of Requirement,family,romance,0.4141,0.0042,0.0426,0.0427,0.0572,0.4393
+47522293,Hocus Pocus,conflict,angst,0.5446,0.0759,0.1495,0.0843,0.0909,0.0548
+12411723,Kiss Me,romance,comedy,0.1389,0.0302,0.5167,0.0113,0.0636,0.2393
+29476134,The Dance of a Lifetime,romance,romance,0.1259,0.0344,0.1907,0.0211,0.1825,0.4454
+124335,By the Book,romance,comedy,0.0695,0.0573,0.4623,0.0498,0.03,0.3311
+57245434,Starstruck,comedy,romance,0.1582,0.0194,0.2593,0.024,0.0714,0.4677
+35611957,"How To Build A Happy Memory (Me, You & The Moon)",character-focused,angst,0.6708,0.0276,0.0478,0.0266,0.0453,0.182
+33501469,Ginny Weasley,angst,romance,0.3558,0.0178,0.029,0.0157,0.0423,0.5394
+85650446,Hold onto the ghost of my body,angst,romance,0.286,0.0073,0.0596,0.0126,0.0377,0.5968
+60591958,Too many beds,romance,romance,0.1653,0.0113,0.1708,0.0233,0.0477,0.5817
+8199271,Hearts Collide,character-focused,romance,0.1277,0.0202,0.0833,0.0194,0.0499,0.6995
+55756327,hot to go!,romance,romance,0.1042,0.0064,0.1411,0.0044,0.0195,0.7244
+7270135,Augie the Magical Bat,family,romance,0.0278,0.0185,0.2378,0.0098,0.2187,0.4874
+21317608,Nice to meet you.,romance,romance,0.0805,0.0311,0.1942,0.0225,0.144,0.5277
+77003306,Freesia,romance,romance,0.0432,0.0452,0.1088,0.0215,0.1771,0.6042
+2065335,Seeing Angels,character-focused,angst,0.4366,0.208,0.0816,0.0948,0.0957,0.0833
+53137975,Personal Problems,comedy,comedy,0.0195,0.0237,0.848,0.0177,0.0224,0.0688
+33965191,Happy Birthday Granger,romance,romance,0.1516,0.0235,0.0533,0.0148,0.0402,0.7166
+8189656,Whatever they know,comedy,romance,0.0632,0.0164,0.1393,0.0381,0.0579,0.685
+30051354,Donning the White Hat,character-focused,romance,0.1656,0.0549,0.1375,0.1896,0.1366,0.3159
+5148698,In Limbo,conflict,comedy,0.0384,0.2009,0.6258,0.099,0.0187,0.0172
+14742941,The Perfect Brew,romance,romance,0.0701,0.0206,0.0436,0.0086,0.0284,0.8286
+8209049,The Gift of Love,character-focused,family,0.199,0.0679,0.1501,0.1108,0.263,0.2093
+45938806,the most potter thing he's ever done,comedy,romance,0.1433,0.0166,0.1403,0.0233,0.1016,0.575
+62964283,blind date,romance,romance,0.0952,0.0069,0.1608,0.0042,0.0079,0.725
+36036310,The Rain Dances,angst,romance,0.2597,0.0615,0.0611,0.0266,0.2477,0.3435
+430123,A Surprise Not Quite Expected (With a Bunny on Top),romance,romance,0.0228,0.0054,0.0831,0.0061,0.0422,0.8403
+13143936,The Perks of Having a Partner,romance,comedy,0.0132,0.0057,0.6768,0.0218,0.0381,0.2443
+90597531,A Letter Goodbye,angst,romance,0.3584,0.0423,0.0869,0.0532,0.0532,0.4059
+90401676,Love's Mark (September 1975 - September 1978),angst,character-focused,0.2554,0.3064,0.0038,0.0505,0.1742,0.2096
+88753821,You Said You Love Me Exactly The Way I Am,comedy,romance,0.1144,0.0114,0.0782,0.018,0.013,0.7649
+39723501,The Yule Ball,comedy,romance,0.0201,0.0453,0.3774,0.0182,0.0124,0.5267
+36461431,Can I cuddle with you please?,character-focused,romance,0.1125,0.0167,0.0976,0.021,0.0341,0.7181
+9989651,All Things Left Within,family,angst,0.3102,0.0332,0.1494,0.0646,0.2784,0.1642
+64549615,I’ve been howling at a hollow moon…,romance,romance,0.3634,0.0091,0.0213,0.0027,0.005,0.5985
+36438349,The Potion Problem,comedy,romance,0.0568,0.0544,0.0983,0.0498,0.0473,0.6934
+27101662,First Year: First Impressions,family,romance,0.3165,0.0355,0.164,0.0199,0.1369,0.3272
+16167383,I missed you too,angst,angst,0.7904,0.0082,0.0279,0.0095,0.029,0.1349
+79335821,Bright and Almost Hopeful,character-focused,romance,0.1657,0.0954,0.0507,0.0071,0.0837,0.5974
+54067681,When I Look Back,angst,family,0.1855,0.1577,0.0381,0.0161,0.3389,0.2637
+48330712,The yule ball,character-focused,romance,0.0148,0.0274,0.0098,0.0097,0.0083,0.9301
+28887978,Totally Not Pining,romance,romance,0.082,0.0342,0.4185,0.0074,0.0139,0.4439
+15714465,The Difficulties of Finding Good Robes,comedy,romance,0.0789,0.0348,0.114,0.0214,0.057,0.6939
+82499206,maybe being a nanny for a day isn't so bad,family,romance,0.0242,0.0032,0.1469,0.0089,0.0667,0.7501
+28728366,Lupin’s Lethargy (and the Litter Lobbing Libertines),comedy,romance,0.11,0.0313,0.1322,0.1199,0.0243,0.5823
+18678895,Take My Hand,conflict,romance,0.1625,0.1159,0.1596,0.0447,0.117,0.4003
+67009777,"So, We’re Meeting Again, Right?",comedy,romance,0.0138,0.0053,0.0347,0.008,0.0111,0.9272
+57469588,to skin and bone,angst,angst,0.5948,0.005,0.0626,0.0182,0.042,0.2774
+69680836,Ashes Between Us,conflict,angst,0.5145,0.0206,0.0514,0.2243,0.0371,0.152
+82376866,Jilypad Drabbles,comedy,romance,0.0327,0.0329,0.2475,0.0132,0.1207,0.553
+34451332,A Kiss,romance,romance,0.0057,0.0089,0.0518,0.0043,0.0097,0.9196
+29613879,A Split Second (or maybe an eternity),angst,angst,0.2654,0.0638,0.1858,0.1687,0.056,0.2603
+20696744,These Foolish Games,romance,angst,0.6918,0.0311,0.0617,0.0072,0.0239,0.1843
+326621,The Other Side,romance,angst,0.335,0.0523,0.0548,0.0522,0.2211,0.2846
+9607799,Invoking Imbolc,romance,romance,0.032,0.0061,0.0119,0.0107,0.0048,0.9344
+13739352,Marauders Unveiled,comedy,romance,0.0567,0.016,0.1022,0.0394,0.3753,0.4104
+83752141,Ciao Dolcezza (Hello Sweetness),romance,romance,0.0595,0.04,0.0866,0.0109,0.0076,0.7954
+12412494,Pachelbel's Canon in D,angst,angst,0.4523,0.0106,0.198,0.0114,0.1453,0.1825
+64063300,It's You,angst,romance,0.0129,0.014,0.0549,0.0069,0.0162,0.8951
+63082540,Potter's Perfect Plot,conflict,romance,0.137,0.0933,0.1739,0.1748,0.0216,0.3994
+43367581,Always,romance,romance,0.2646,0.0665,0.051,0.0184,0.1853,0.4141
+68088996,The Black Grimoire,conflict,angst,0.5557,0.0899,0.0443,0.1974,0.043,0.0697
+60063646,Your forever,comedy,romance,0.1853,0.0107,0.0085,0.0094,0.0275,0.7585
+15818364,The Primary-School Girl,family,romance,0.2299,0.0459,0.14,0.0184,0.102,0.4639
+16755889,Since Lily died,angst,angst,0.6355,0.0129,0.0304,0.0097,0.1796,0.1319
+14585292,much the same,comedy,romance,0.133,0.0943,0.1386,0.0766,0.0744,0.4831
+5051089,Right Next To You,romance,romance,0.0963,0.0343,0.1832,0.0231,0.0291,0.6341
+64787335,"All I ever wanted, was to know that you were dreaming",angst,angst,0.3904,0.0792,0.0886,0.0902,0.0819,0.2698
+63786844,"Don’t Wait for Me, I Can’t Come",romance,romance,0.1149,0.0255,0.0437,0.0189,0.0414,0.7556
+36893116,The Casanova Lunch Club,romance,romance,0.0596,0.0166,0.164,0.012,0.0428,0.705
+67667551,You're Only Human.,conflict,romance,0.1336,0.1095,0.2524,0.0868,0.0367,0.381
+36775267,In the name of grades,conflict,romance,0.1008,0.0967,0.09,0.071,0.054,0.5876
+30742043,The Passing of Lady Malfoy,family,romance,0.0239,0.1069,0.0781,0.0104,0.0731,0.7076
+27476461,Live On As If You Still Love Me,angst,romance,0.2396,0.0273,0.009,0.0425,0.0518,0.6298
+13364406,Forfend,conflict,romance,0.1649,0.0196,0.1155,0.0222,0.0322,0.6456
+5979445,Some parts of you,character-focused,family,0.2858,0.12,0.0275,0.0515,0.3932,0.122
+41494917,Littered,angst,romance,0.2845,0.1438,0.039,0.0179,0.0985,0.4163
+30387183,I hope it lasts forever,romance,romance,0.0361,0.007,0.0692,0.0027,0.0324,0.8527
+9571583,My nights with the Potters,angst,romance,0.0916,0.0747,0.1928,0.0186,0.2017,0.4206
+8203055,A Match Made in Heaven (or Possibly the Other Place),romance,romance,0.0348,0.0668,0.1968,0.0188,0.0135,0.6692
+12410574,I Want Him Back,romance,angst,0.8103,0.0137,0.0525,0.0337,0.0578,0.0321
+30050061,Always,romance,romance,0.3196,0.0158,0.0074,0.0416,0.0544,0.5612
+12420402,A Final Moment,family,romance,0.2936,0.0326,0.0989,0.0429,0.1716,0.3604
+36531229,parents ain’t always right,angst,angst,0.5861,0.046,0.025,0.03,0.079,0.2337
+39287274,take the bloody kidney,angst,romance,0.2359,0.0177,0.1438,0.057,0.0915,0.4541
+30565601,Love is an Open Door,romance,romance,0.2008,0.0327,0.2631,0.028,0.0643,0.4111
+18488488,"The Life and Times of a Summoned Individual - And in this case, Harry James Potter",comedy,comedy,0.0482,0.0397,0.6134,0.0805,0.0574,0.1607
+39735105,Return To Me,family,angst,0.7973,0.0062,0.0116,0.0227,0.0609,0.1013
+49297852,The Pleiades,angst,angst,0.271,0.1586,0.1458,0.0939,0.1495,0.1811
+86685041,Honeybee (A Nottpott one shot),romance,romance,0.3478,0.038,0.1271,0.0192,0.0199,0.4479
+27756259,He's My Lover,romance,romance,0.0528,0.0103,0.1464,0.0164,0.0164,0.7577
+88720286,"I, you, us",family,angst,0.6306,0.0975,0.0468,0.079,0.1045,0.0416
+60154918,Love Story The Sequel,conflict,romance,0.09,0.0723,0.0635,0.0232,0.0806,0.6704
+88268696,The Kitten Conspiracy,romance,romance,0.0515,0.0152,0.102,0.0098,0.0561,0.7654
+34141525,Draco Malfoy will have nothing to do with Harry Potter so help him god,angst,romance,0.1553,0.0275,0.115,0.0865,0.0281,0.5875
+75466406,Guide Through the Darkness,angst,romance,0.1186,0.1471,0.0387,0.295,0.0699,0.3306
+25127263,Lead me back to you,angst,angst,0.7172,0.085,0.0085,0.1435,0.0256,0.0201
+35818330,Only An Imbecile,angst,conflict,0.2287,0.1428,0.0155,0.4794,0.0633,0.0702
+55652629,Melancholy Remembrance,character-focused,romance,0.115,0.0556,0.0628,0.29,0.0837,0.3929
+54584905,but i dont like a gold rush.,romance,romance,0.1106,0.0549,0.0887,0.0019,0.0201,0.7238
+59599285,"Harry Potter, the false champion",conflict,angst,0.478,0.0698,0.261,0.0774,0.0488,0.065
+12508772,Learning from Insanity,comedy,romance,0.0091,0.0377,0.0881,0.0086,0.0214,0.835
+29393160,Denim,romance,romance,0.01,0.0015,0.0592,0.0025,0.0147,0.912
+84249176,Snowed In,family,romance,0.0119,0.0132,0.1527,0.0228,0.0959,0.7034
+29219877,Winter Buds,romance,angst,0.462,0.0456,0.0294,0.0269,0.1455,0.2906
+21818518,For Avalon and the Order,conflict,conflict,0.1638,0.0655,0.1573,0.5219,0.0461,0.0454
+56019580,Breaking an Endless Night,family,family,0.3576,0.0709,0.0082,0.0195,0.431,0.1128
+49827322,The Boy Who Sparked the Flames of War,family,angst,0.6851,0.1218,0.0707,0.0681,0.0474,0.0069
+33951916,The Taking Care of One Sirius Black,angst,angst,0.5407,0.0158,0.0435,0.0377,0.0292,0.3331
+12401463,A Letter,romance,romance,0.0207,0.0191,0.0458,0.0113,0.0092,0.8939
+19197310,On Your Toes,comedy,comedy,0.1339,0.0281,0.2235,0.2068,0.1856,0.222
+12409719,Forever Ambiguous,family,angst,0.6841,0.0766,0.0374,0.0226,0.0482,0.1311
+62377318,"Don’t be scared, little child",comedy,angst,0.4479,0.0642,0.2501,0.0533,0.0581,0.1265
+71452661,Admiring,romance,romance,0.2268,0.0132,0.0471,0.0024,0.0125,0.698
+54909589,Everything about her,romance,comedy,0.0961,0.0295,0.4557,0.0184,0.0086,0.3917
+43534609,Touché,conflict,angst,0.4137,0.0331,0.0539,0.1854,0.061,0.2528
+30102972,Rollover Reaction,angst,romance,0.0434,0.0123,0.1338,0.0064,0.0412,0.7629
+27520969,I Always Miss You,romance,romance,0.0644,0.0172,0.1756,0.0301,0.1106,0.6021
+14440707,The Queen of Firewhiskey,romance,romance,0.143,0.013,0.1584,0.0207,0.0273,0.6376
+13723215,Lamia: Shocking Albus,conflict,character-focused,0.1613,0.3205,0.212,0.1607,0.063,0.0824
+77135926,Just for one day,romance,romance,0.2256,0.0803,0.0347,0.0305,0.1001,0.5289
+41729172,the Braid phenomenon,angst,romance,0.3251,0.0286,0.1088,0.0147,0.0431,0.4797
+75977931,"A Compilation of Little Moments, II",character-focused,romance,0.035,0.0202,0.0647,0.0897,0.0333,0.7572
+30114699,Just Fine,angst,romance,0.3335,0.0078,0.0455,0.0447,0.0879,0.4805
+28475052,No Love Lost,conflict,angst,0.5474,0.0989,0.0939,0.1874,0.0214,0.051
+18502381,She Loves Nobody Else But You,romance,romance,0.1155,0.149,0.3332,0.0111,0.0574,0.3339
+12405291,Better than me,angst,angst,0.5033,0.0178,0.0195,0.0416,0.0598,0.358
+49577431,Sirius and James work out that Remus is a werewolf - Second Year Hogwarts,comedy,romance,0.0639,0.0335,0.134,0.0238,0.0434,0.7014
+85189441,for the hope of it all,romance,romance,0.119,0.0164,0.0581,0.0147,0.0178,0.774
+67305103,Tangled,character-focused,romance,0.3507,0.0155,0.0032,0.191,0.0182,0.4215
+58420033,Trial by Fire,romance,angst,0.2761,0.0186,0.24,0.0384,0.1586,0.2684
+37988227,Disinhibition,conflict,romance,0.1364,0.0271,0.0672,0.0354,0.0262,0.7077
+30215922,Just another chaotic and senseless lesson on Zoom,comedy,romance,0.0708,0.011,0.3867,0.0206,0.0558,0.4551
+21722194,Ron Weasley: Accidental Matchmaker,comedy,comedy,0.009,0.0083,0.6209,0.0069,0.0289,0.326
+11545242,Nadir,family,angst,0.7986,0.0364,0.05,0.0403,0.039,0.0357
+44114523,The Secret Truth,character-focused,romance,0.3336,0.0104,0.0295,0.0461,0.1007,0.4797
+34738507,Company,romance,angst,0.365,0.0847,0.1232,0.0278,0.0518,0.3475
+24532060,Unexpected Showers,romance,angst,0.4462,0.0265,0.0987,0.0267,0.0529,0.349
+45579709,"my little hawk, why do you cry?",family,angst,0.5251,0.0527,0.0696,0.0456,0.1022,0.2047
+5274815,"A Taxi, an Old Enemy, and Valentine's Day",romance,romance,0.1998,0.0222,0.087,0.015,0.038,0.638
+31167602,Painting stars,romance,romance,0.1788,0.0162,0.1146,0.0148,0.0717,0.6039
+60741490,the lost boys.,angst,angst,0.7895,0.0163,0.0588,0.0507,0.0271,0.0576
+44460121,A Risk Worth Taking,romance,comedy,0.1403,0.18,0.2452,0.1374,0.1149,0.1823
+19847965,Last Goodbye,romance,romance,0.1827,0.0125,0.0119,0.0091,0.0096,0.7742
+48284818,Trying,character-focused,romance,0.0904,0.0374,0.2012,0.0055,0.0547,0.6108
+59135320,Sick,comedy,comedy,0.1004,0.0094,0.4453,0.0057,0.0819,0.3573
+28033752,He Wished a Lot of Things,romance,romance,0.1925,0.0438,0.0229,0.0241,0.0232,0.6936
+11519790,Royal Blood,romance,family,0.2098,0.0656,0.0775,0.0702,0.4801,0.0969
+54377824,Turquoise,comedy,angst,0.6766,0.0625,0.0689,0.1187,0.0185,0.0548
+30064980,d'you suppose you've ever been in love?,comedy,romance,0.2365,0.0236,0.207,0.0265,0.0251,0.4812
+11501961,"""How to Quash a Teen Rebellion"", by Lucius Malfoy",comedy,romance,0.0408,0.0271,0.0863,0.0377,0.0407,0.7674
+77512111,What makes a Dursley (and what screws them up),conflict,character-focused,0.109,0.3417,0.1004,0.0461,0.3388,0.0639
+31142528,Enough,conflict,comedy,0.2052,0.06,0.4009,0.1403,0.0635,0.1301
+81477676,The Hero of Hogsmeade,comedy,comedy,0.2658,0.0164,0.4332,0.137,0.0585,0.0892
+37827367,Bliss,romance,romance,0.0727,0.0116,0.0257,0.0142,0.0426,0.8332
+56597080,Fostering a Fugitive,angst,angst,0.3315,0.0603,0.2106,0.0483,0.0922,0.2571
+63259243,You'd Have To Stop The World Just To Stop The Feeling,comedy,romance,0.2364,0.0131,0.0936,0.0082,0.0982,0.5504
+33096631,Laser Tag,conflict,romance,0.0858,0.0179,0.4082,0.0198,0.0404,0.4279
+3176576,Family Ties,family,comedy,0.0707,0.0565,0.401,0.1027,0.1582,0.2109
+27680458,Please Drink Responsibly,comedy,romance,0.0194,0.0115,0.17,0.0102,0.0247,0.7643
+12414699,Crazy,romance,romance,0.0978,0.0312,0.0591,0.0406,0.0662,0.705
+57176884,A Knight's Fairy Tale,conflict,romance,0.1413,0.1165,0.1197,0.1828,0.1492,0.2905
+37245382,what's my prat brother doing here,family,romance,0.19,0.0105,0.2777,0.0166,0.0234,0.4818
+84318506,Hands Clean,angst,romance,0.0568,0.0314,0.1174,0.0292,0.0278,0.7375
+33258259,The Diner - A Dramione Oneshot,comedy,romance,0.0458,0.0167,0.2521,0.0184,0.0257,0.6412
+27844537,Harbinger,conflict,angst,0.2435,0.0782,0.1861,0.2114,0.0859,0.1949
+25216312,Second Opinion,romance,romance,0.0266,0.0564,0.0529,0.0503,0.0088,0.805
+48711163,Love's Enchantment,family,romance,0.1174,0.113,0.0318,0.0204,0.1537,0.5637
+13969311,Summertime Sadness,romance,comedy,0.1874,0.059,0.39,0.041,0.2007,0.1219
+7798465,On a Whim,comedy,family,0.1159,0.0811,0.1277,0.0977,0.2934,0.2841
+18734260,Hiding From It,angst,comedy,0.0336,0.0265,0.5575,0.0654,0.0201,0.2968
+69214006,I Can See Clearly Now,romance,romance,0.0712,0.0142,0.0779,0.0107,0.0317,0.7942
+62103589,Room for Three (and a Dog),family,romance,0.0571,0.023,0.0448,0.0153,0.0503,0.8095
+29748909,Game Night with McGonagall,comedy,romance,0.0394,0.0272,0.1574,0.0098,0.0967,0.6694
+88881396,Yours For The Summer,romance,romance,0.3573,0.0443,0.0442,0.0286,0.0826,0.443
+40039056,Fred Is Dead,angst,angst,0.4601,0.0181,0.0965,0.0639,0.0596,0.3017

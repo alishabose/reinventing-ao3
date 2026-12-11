@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reinventing AO3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: cosy and playful — a sunlit reading nook for someone new to fanfic.
+   IDEA: a pixel-art bookshelf in afternoon light; stories are pixel book spines, the filters a card catalogue.
+   PICTURE: the shelves — crisp pixel spines in pastel mood colours on warm wood, a sunbeam and a little plant.
+   COLOUR and TYPE: walnut brown, sun gold, sunset coral, pastel mood hues; Pixelify Sans display, Literata reading, Figtree UI.
+   LAYOUT: brown header with logo, tagline, how-it-works and search; catalogue rail left, shelves right; reader and quiz overlays. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf3,#1a120e);--paper:light-dark(#fdf3e6,#241812);--ink:light-dark(#2b1a14,#f5e9dc);--mute:light-dark(#7a6252,#b8a08c);
+--line:light-dark(#ead8c2,#3d2a20);--plum:#4a2a1e;--plum2:light-dark(#f5e6d3,#2e1d16);--coral:#f2704f;--coralink:light-dark(#b9472b,#ff9a7d);
+--px:#2b1a14;--gold:#f6c25b;--wall:light-dark(#6b3d2a,#3a2016);
+--m-romance:#e8899e;--m-angst:#4f6fa3;--m-comedy:#e6b450;--m-family:#9bb95c;--m-conflict:#c9654c;--m-character-focused:#8e7cc3;
+--pf:"Pixelify Sans",ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+header{background:#4a2a1e;color:#fff;padding:26px max(4vw,16px) 22px;border-bottom:6px solid #2b1a14}
+.hwrap{max-width:1320px;margin:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 40px;align-items:end}
+.brand{display:flex;gap:14px;align-items:center}
+.brand svg{width:64px;height:64px;flex:none;shape-rendering:crispEdges}
+h1{font:700 clamp(32px,4.4vw,50px)/1.05 var(--pf);margin:0;letter-spacing:.5px;text-shadow:3px 3px 0 #2b1a14}
+.tag{color:#f6e3cc;max-width:60ch;margin:10px 0 0;font-size:16px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.how li{background:none;border:0;border-left:3px solid #ffffff30;border-radius:0;padding:2px 12px;font-size:13px;color:#f6e3cc}
+.how b{display:block;color:var(--gold);font:600 15px var(--pf);margin-bottom:2px}
+.act{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.quizbtn{border:3px solid #2b1a14;border-radius:0;background:var(--coral);color:#fff;font:600 18px var(--pf);padding:0 22px;min-height:56px;box-shadow:4px 4px 0 #2b1a14;display:flex;align-items:center;gap:8px}
+.quizbtn:hover{filter:brightness(1.06)}.quizbtn:active,.go:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #2b1a14}
+.sbox{flex:1 1 420px;display:flex;gap:6px;background:#fffaf3;border:3px solid #2b1a14;border-radius:0;padding:5px;box-shadow:4px 4px 0 #2b1a14}
+.sbox input{flex:1;border:0;background:none;padding:10px 12px;font-size:16px;color:#2b1a14;outline:none}
+.sbox button{border:0;border-radius:0;padding:0 16px;min-height:44px;background:var(--plum);color:#fff;font-weight:700}
+.sbox .clr{background:#f5e6d3;color:#4a2a1e}
+.qs{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.qs span{color:#d9c1a8;font-size:12px;margin-right:4px}
+.qs button{border:1.5px solid #ffffff26;background:none;color:#f6e3cc;border-radius:0;padding:3px 10px;font-size:12px;min-height:28px}
+.qs button:hover{background:#ffffff1f}
+.disc{grid-column:1/-1;margin:0;font-size:12px;color:#c9ad94}
+main{max-width:1320px;margin:auto;display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;padding:22px max(4vw,16px) 60px}
+aside{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto;padding:4px 6px 4px 2px}
+.cat{font:600 13px Figtree,sans-serif;color:var(--mute);margin:0 0 8px}
+.fg{background:none;border:0;border-bottom:2px solid var(--line);border-radius:0;margin:0;padding:8px 2px}
+.fg>button{display:flex;width:100%;justify-content:space-between;align-items:center;background:none;border:0;padding:6px 0;font-weight:700;text-align:left;gap:8px}
+.lbl{font:600 15px var(--pf);color:var(--ink)}
+.fg>button small{font-weight:400;color:var(--mute);font-size:12px;white-space:nowrap}
+.fg .note{color:var(--mute);font-size:12px;margin:2px 0 6px}
+.fg.closed .body{display:none}
+.fg input.fs{width:100%;border:1px solid var(--line);border-radius:8px;padding:6px 9px;background:var(--bg);margin:4px 0 6px;font-size:14px}
+.opt{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:5px 6px;border-radius:7px;text-align:left;min-height:32px}
+.opt:hover{background:var(--plum2)}
+.opt .bx{width:16px;height:16px;border:2px solid var(--mute);border-radius:0;flex:none;display:grid;place-items:center}
+.opt.on .bx{background:var(--plum);border-color:var(--plum)}
+:root[data-theme=dark] .opt.on .bx{background:var(--coral);border-color:var(--coral)}
+.opt.on .bx::after{content:"";width:8px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.opt .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.opt .ct{color:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}
+.opt.zero{opacity:.38}
+.dot{width:10px;height:10px;border-radius:0;flex:none}
+.more{background:none;border:0;color:var(--coralink);font-size:13px;padding:4px 6px;font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.count{font:600 20px/1.2 var(--pf)}
+.count small{font:400 13px Figtree,sans-serif;color:var(--mute);display:block}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select,.btn{border:2px solid var(--line);background:var(--paper);border-radius:0;padding:8px 10px;min-height:40px}
+.btn{font-weight:600}
+.seg{display:flex;border:2px solid var(--line);overflow:hidden}
+.seg button{border:0;background:var(--paper);padding:0 12px;min-height:38px;font-weight:600;color:var(--mute)}
+.seg button.on{background:var(--plum);color:#fff}
+.filtbtn{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--plum2);border-radius:0;padding:5px 10px;font-size:13px}
+.chip b{font-weight:600;color:var(--mute)}
+.chip.x::after{content:"×";font-size:16px;line-height:1;color:var(--mute)}
+.chip.clear{background:none;color:var(--coralink);font-weight:600}
+/* shelves */
+.case{position:relative;overflow:hidden;background:var(--wall);padding:14px 16px 4px;border:12px solid #8a4f2c;outline:4px solid var(--px);margin:4px;
+ box-shadow:inset 0 10px 0 #0003,inset 10px 0 0 #0002,8px 8px 0 #2b1a1433}
+.case::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+ background:linear-gradient(120deg,#0000 12%,#ffd98a14 12% 30%,#ffd98a0a 30% 36%,#0000 36%)}
+.case::after{content:"";position:absolute;left:0;top:0;width:3px;height:3px;pointer-events:none;z-index:2;background:#ffe7a8;opacity:.8;
+ opacity:.5;box-shadow:140px 90px #ffe7a8,210px 40px #ffe7a8,95px 170px #ffe7a8,300px 120px #ffe7a8,250px 260px #ffe7a8}
+.shelf{margin-bottom:10px;position:relative;z-index:1}
+.plaque{display:inline-flex;align-items:center;gap:8px;background:#f3dfbf;color:#2b1a14;border:2px solid var(--px);padding:2px 10px;font:600 16px var(--pf);margin:4px 0 10px}
+.plaque small{font:500 13px var(--pf);color:#6b4a2a}
+.row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 5px;row-gap:16px;padding:0 6px 16px;
+ background:repeating-linear-gradient(to bottom,transparent 0 184px,#e0a066 184px 187px,#b86b3c 187px 195px,#6b3a1f 195px 200px)}
+.slot{height:184px;display:flex;align-items:flex-end;padding-bottom:0}
+.book{position:relative;border:0;padding:16px 0;display:flex;justify-content:center;align-items:center;border-radius:0;
+ color:var(--sc,#fff);background:var(--bc);image-rendering:pixelated;
+ box-shadow:inset 4px 0 0 #ffffff40,inset -6px 0 0 #00000030,inset 0 -4px 0 #00000026,0 0 0 2px var(--px);transition:transform .12s steps(2)}
+.book::before,.book::after{content:"";position:absolute;left:4px;right:6px;height:3px;background:#00000038}
+.book::before{top:6px}.book::after{bottom:6px}
+.book.s1::before{top:8px;height:3px;background:#fff6;box-shadow:0 6px 0 #fff6}.book.s1::after{bottom:8px;height:3px;background:#fff6;box-shadow:0 -6px 0 #fff6}
+.book.s2 span{background:#fff6e6;color:#2b1a14;padding:6px 2px;box-shadow:0 0 0 2px #0000002e;text-shadow:none;max-height:calc(100% - 4px)}
+.book.s3{padding-bottom:34px}.book.s3 em{position:absolute;left:50%;bottom:13px;width:10px;height:10px;margin-left:-5px;background:#fff8;transform:rotate(45deg);box-shadow:0 0 0 2px #0002}
+.book.s4::before{top:0;left:0;right:0;height:12px;background:#00000030}.book.s4::after{bottom:0;left:0;right:0;height:12px;background:#00000030}
+.book.s4{padding:20px 0}
+.book:hover,.book:focus-visible{transform:translateY(-8px)}
+.book span{writing-mode:vertical-rl;transform:rotate(180deg);font:500 12px/1 var(--pf);letter-spacing:.3px;max-height:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:1px 1px 0 #0003}
+.book i{position:absolute;top:-8px;right:-6px;width:14px;height:14px;background:var(--gold);box-shadow:0 0 0 2px var(--px);font:700 10px/14px var(--pf);color:#7a4b00;text-align:center;font-style:normal;z-index:1}
+.book.lean{transform:rotate(5deg);transform-origin:bottom right;margin-left:8px}
+.book.lean:hover{transform:rotate(5deg) translateY(-8px)}
+.plant{width:66px;height:82px;flex:none;shape-rendering:crispEdges;margin-left:10px}
+#tip{position:fixed;z-index:12;width:280px;background:var(--paper);border:2px solid var(--px);box-shadow:4px 4px 0 var(--px);padding:12px 14px;pointer-events:none;display:none;font-size:13px}
+#tip h4{font:600 18px/1.2 var(--pf);margin:0 0 4px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mute);margin:12px 2px 0}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;gap:8px;background:var(--paper);border:2px solid var(--line);border-radius:0;padding:16px 16px 14px 20px;text-align:left;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.card:hover{border-color:var(--mc)}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--mc)}
+.card h3{font:600 19px/1.2 var(--pf);margin:0}
+.by{color:var(--mute);font-size:13px}
+.meta{display:flex;flex-wrap:wrap;gap:5px}
+.tg{font-size:12px;border-radius:0;padding:2px 7px;background:var(--plum2);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.mood{color:#fff;background:var(--mc);font-weight:600}
+.mood.comedy,.mood.family{color:#2b1a14}
+.pred{border:1px dashed var(--pc);color:var(--ink);background:none}
+.pair{font-size:13px}
+.snip{font:14px/1.5 Literata,serif;color:var(--mute);margin:0}
+mark{background:#ffe08a;color:#2b1a14;border-radius:3px;padding:0 2px}
+.stats{display:flex;gap:12px;font-size:12px;color:var(--mute);margin-top:auto;padding-top:4px;flex-wrap:wrap}
+.score{margin-left:auto;color:var(--coralink);font-weight:700}
+.empty{padding:60px 20px;text-align:center;color:var(--mute)}
+.empty h3{font:600 22px var(--pf);color:var(--ink);margin:0 0 6px}
+.load{padding:80px 20px;text-align:center;font:500 18px var(--pf);color:var(--mute)}
+/* reader */
+#rd{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;overflow:auto}
+#rd.open{display:block}
+.rtop{position:sticky;top:0;background:var(--plum);border-bottom:4px solid #2b1a14;color:#fff;display:flex;gap:8px;align-items:center;padding:8px max(3vw,12px);z-index:2;flex-wrap:wrap}
+.rtop button{border:2px solid #ffffff50;background:#ffffff14;color:#fff;border-radius:0;min-height:40px;padding:0 12px;font-weight:600}
+.rtop .sp{flex:1}
+.rtop .pos{font-size:13px;color:#d9c9e4}
+.rbody{max-width:1100px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;padding:36px max(4vw,16px) 80px}
+article{position:relative}
+.ribbon{position:absolute;top:-36px;right:8%;width:22px;height:70px;background:var(--mc);clip-path:polygon(0 0,100% 0,100% 100%,75% 88%,50% 76%,25% 88%,0 100%)}
+.rtitle{font:700 clamp(30px,4vw,44px)/1.08 var(--pf);margin:0 0 6px;text-wrap:balance;padding-right:50px}
+.rby{color:var(--mute);margin-bottom:22px}
+.text{font-family:Literata,Georgia,serif;font-size:var(--fz,18px);line-height:1.75;max-width:68ch}
+.text p{margin:0 0 1em}
+.text p:first-child::first-letter{font:700 3em/0.9 var(--pf);float:left;margin:4px 8px 0 0;color:var(--coralink)}
+.end{text-align:center;color:var(--mute);letter-spacing:.5em;margin:30px 0}
+.side{display:flex;flex-direction:column;gap:20px;font-size:14px}
+.side h4{margin:0 0 8px;font:600 15px var(--pf)}
+.box{background:var(--paper);border:2px solid var(--line);padding:14px}
+.prow{display:grid;grid-template-columns:110px 1fr 38px;gap:8px;align-items:center;font-size:13px;margin:4px 0}
+.ptrack{height:10px;background:var(--plum2);box-shadow:0 0 0 1.5px var(--px);overflow:hidden}
+.ptrack i{display:block;height:100%}
+.verdict{margin:0 0 10px;font-size:13px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}
+dt{color:var(--mute)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.tagl{display:flex;flex-wrap:wrap;gap:5px}
+.tagl button{border:0;cursor:pointer}
+.tagl button:hover{outline:1px solid var(--mute)}
+.ao3{color:var(--coralink);font-weight:600}
+/* quiz */
+#qz{position:fixed;inset:0;z-index:30;background:#24140ccc;display:none;place-items:center;padding:16px;overflow:auto}
+#qz.open{display:grid}
+.qcard{position:relative;width:min(640px,100%);background:light-dark(#fffaf0,#241812);border:3px solid var(--px);padding:26px 26px 22px;box-shadow:8px 8px 0 #2b1a14;
+ background-image:repeating-linear-gradient(to bottom,transparent 0 31px,light-dark(#e8dcc8,#3a2a20) 31px 32px);background-position:0 92px}
+.qcard::before{content:"";position:absolute;left:58px;top:0;bottom:0;width:1.5px;background:light-dark(#f2b4ae,#6a3a40)}
+.qin{padding-left:48px}
+.qx{position:absolute;top:12px;right:12px;width:40px;height:40px;border:2px solid var(--px);background:var(--plum2);font:600 20px var(--pf)}
+.qstep{font-size:13px;color:var(--mute);margin:0 0 4px}
+.qh{font:700 clamp(24px,3.5vw,32px)/1.15 var(--pf);margin:0 0 16px;text-wrap:balance}
+.qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.qo{display:flex;align-items:center;gap:10px;text-align:left;border:2px solid var(--px);background:var(--bg);border-radius:0;box-shadow:3px 3px 0 var(--px);padding:12px 14px;min-height:56px;font-weight:600;transition:transform .12s,border-color .12s}
+.qo:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--qc,var(--coral))}
+.qo small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.qo .sw{width:14px;height:34px;border-radius:0;box-shadow:0 0 0 2px var(--px);flex:none;background:var(--qc,var(--plum2))}
+.qtext{display:flex;gap:8px}
+.qtext input{flex:1;border:2px solid var(--px);border-radius:0;padding:12px;font-size:16px;background:var(--bg)}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px}
+.qnav button{border:0;background:none;color:var(--coralink);font-weight:600;min-height:40px}
+.pdots{display:flex;gap:6px}.pdots i{width:10px;height:10px;border-radius:0;background:var(--line)}.pdots i.on{background:var(--coral)}
+.go{border:2px solid var(--px);border-radius:0;background:var(--coral);color:#fff!important;font:600 17px var(--pf);padding:0 18px;min-height:48px;box-shadow:3px 3px 0 var(--px)}
+.pull{display:flex;justify-content:center;align-items:flex-end;gap:4px;height:150px;margin:6px 0 10px}
+.pull .book{height:120px;width:32px;pointer-events:none}
+.pull .book.hero{height:140px;width:44px;animation:pull 1s steps(6) forwards}
+.pull{background:linear-gradient(to bottom,#0000 0 142px,#b86b3c 142px 150px)}
+@keyframes pull{0%{transform:none}60%{transform:translateY(-28px) rotate(-8deg)}100%{transform:translateY(-16px) rotate(-4deg)}}
+.match{border:2px solid var(--px);box-shadow:3px 3px 0 var(--px);padding:16px;background:var(--bg);display:grid;gap:8px}
+.match h3{font:700 24px/1.15 var(--pf);margin:0}
+.why{display:flex;flex-wrap:wrap;gap:6px}
+.why span{font-size:12px;background:var(--plum2);border:1.5px solid var(--px);border-radius:0;padding:3px 9px}
+.alts{display:grid;gap:6px;margin-top:10px}
+.alts button{display:flex;gap:10px;align-items:center;text-align:left;border:2px solid var(--px);background:var(--bg);border-radius:0;padding:8px 10px;min-height:44px}
+.alts b{font:600 15px var(--pf)}
+@media(max-width:1000px){.hwrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){
+ main{grid-template-columns:minmax(0,1fr)}
+ aside{position:fixed;inset:0 auto 0 0;width:min(340px,88vw);max-height:none;background:var(--bg);z-index:15;padding:16px;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 40px #0005}
+ aside.open{transform:none}
+ .filtbtn{display:inline-block}
+ .rbody{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){.how{grid-template-columns:minmax(0,1fr)}.quizbtn{width:100%;justify-content:center}.sbox{flex-wrap:wrap}.sbox input{flex-basis:100%}.sbox button{flex:1}
+ .cards{grid-template-columns:minmax(0,1fr)}.qopts{grid-template-columns:minmax(0,1fr)}.qin{padding-left:22px}.qcard::before{left:30px}.qcard{padding:22px 16px}
+ .rtop{gap:6px}.rtop .pos{display:none}.rtop button{padding:0 9px}#rx{font-size:0}#rx::before{content:"← Shelves";font-size:15px}.case{padding:10px 8px 2px;border-width:7px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+  <div>
+    <div class="brand">
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <rect x="0" y="14" width="16" height="2" fill="#2b1a14"/><rect x="0" y="13" width="16" height="1" fill="#e0a066"/>
+        <rect x="1" y="4" width="3" height="9" fill="#2b1a14"/><rect x="1.5" y="4.5" width="2" height="8.5" fill="#4f6fa3"/><rect x="1.5" y="6" width="2" height="1" fill="#ffffff60"/>
+        <rect x="4" y="2" width="4" height="11" fill="#2b1a14"/><rect x="4.5" y="2.5" width="3" height="10.5" fill="#e8899e"/><rect x="4.5" y="4" width="3" height="1" fill="#00000030"/><rect x="5" y="7" width="2" height="2" fill="#fffaf0"/>
+        <rect x="8" y="5" width="3" height="8" fill="#2b1a14"/><rect x="8.5" y="5.5" width="2" height="7.5" fill="#9bb95c"/>
+        <g transform="rotate(14 15 13)"><rect x="11.5" y="4" width="3" height="9" fill="#2b1a14"/><rect x="12" y="4.5" width="2" height="8.5" fill="#e6b450"/><rect x="12" y="6" width="2" height="1" fill="#00000030"/></g>
+      </svg>
+      <h1>Reinventing AO3</h1>
+    </div>
+    <p class="tag">An easier way into AO3 for first-time fanfiction readers: Harry Potter one-shots, shelved by mood. No tag-wrangling required.</p>
+  </div>
+  <ol class="how">
+    <li><b>Take the quiz</b>Tell us your mood and we’ll pull a book off the shelf for you.</li>
+    <li><b>Browse the shelves</b>Every story sits on its mood’s shelf. Narrow down with the card catalogue.</li>
+    <li><b>Search every word</b>Look for a moment or a feeling inside the stories themselves.</li>
+  </ol>
+  <div class="act">
+    <button class="quizbtn" id="qopen" type="button">✦ Find my story</button>
+    <form class="sbox" id="sf" role="search">
+      <input id="q" type="search" placeholder="Search inside the stories: “marauders prank”, “grief after the war”…" aria-label="Search stories" autocomplete="off">
+      <button type="submit">Search</button>
+      <button type="button" class="clr" id="qc">Clear</button>
+    </form>
+  </div>
+  <div class="qs" id="qs"><span>Evaluation queries:</span></div>
+  <p class="disc">A student class project. Not affiliated with the Archive of Our Own; every story belongs to its author and links back to AO3.</p>
+</div></header>
+
+<main>
+  <aside id="side" aria-label="Filters"><p class="cat">The card catalogue</p><div id="facets"></div></aside>
+  <section>
+    <div class="bar">
+      <div class="count" id="count">Loading…</div>
+      <div class="ctrl">
+        <button class="btn filtbtn" id="fb">Filters</button>
+        <div class="seg" role="group" aria-label="View"><button id="vShelf" class="on">Shelves</button><button id="vCard">Cards</button></div>
+        <label for="sort" style="font-size:13px;color:var(--mute)">Sort</label>
+        <select id="sort">
+          <option value="rel">Best match</option>
+          <option value="kudos">Most kudos</option>
+          <option value="hits">Most hits</option>
+          <option value="new">Newest</option>
+          <option value="old">Oldest</option>
+          <option value="title">Title A–Z</option>
+          <option value="conf">Model least sure</option>
+        </select>
+        <button class="btn" id="rand">Pull a random book</button>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div id="list"><div class="load" id="ld">Shelving the stories…</div></div>
+  </section>
+</main>
+<div id="tip" role="tooltip"></div>
+
+<div id="rd" role="dialog" aria-modal="true" aria-label="Reader">
+  <div class="rtop">
+    <button id="rx">← Back to the shelves</button>
+    <span class="sp"></span>
+    <span class="pos" id="rpos"></span>
+    <button id="rprev" aria-label="Previous story">‹ Prev</button>
+    <button id="rnext" aria-label="Next story">Next ›</button>
+    <button id="fzm" aria-label="Smaller text">A−</button>
+    <button id="fzp" aria-label="Larger text">A+</button>
+  </div>
+  <div class="rbody" id="rbody"></div>
+</div>
+
+<div id="qz" role="dialog" aria-modal="true" aria-label="Find my story quiz">
+  <div class="qcard"><button class="qx" id="qzx" aria-label="Close quiz">×</button><div class="qin" id="qin"></div></div>
+</div>
+
+<script>
+{
+const MOODS = {"romance":"Romance","angst":"Angst","comedy":"Comedy","family":"Family","conflict":"Conflict","character-focused":"Character-focused"};
+const mc = m => `var(--m-${m})`;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => Number(n || 0).toLocaleString("en-US");
+const hash = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+
+const TESTQ = [
+ ["Q01","A story about Harry Potter finding love while working as a professor after the war."],
+ ["Q02","A story where Hermione and Draco work together to solve a mystery."],
+ ["Q03","A story about how Dumbledore brought together the original members of the Order to fight Voldemort."],
+ ["Q04","A story about Ron raising his children and adjusting to being a father after the war."],
+ ["Q05","A story imagining what the wizarding world would be like if Voldemort had won the war."],
+ ["Q06","A story where Harry grows up with Muggles and never discovers the wizarding world."],
+ ["Q07","A story about Ginny becoming a professional Quidditch player after leaving Hogwarts."],
+ ["Q08","A story where Hermione travels back in time to prevent the wizarding war."],
+ ["Q09","A story about James, Sirius, Remus, and Peter getting into trouble with their pranks at Hogwarts."],
+ ["Q10","A story about how people cope with losing loved ones and rebuilding their lives after the war."]];
+
+const FACETS = [
+ {k:"label", t:"Mood", note:"My invented category, hand-labeled for every story.", get:w=>[w.label], order:"fixed", vals:Object.keys(MOODS), name:v=>MOODS[v], dot:true},
+ {k:"pred", t:"Model’s guess", note:"Mood predicted by a bag-of-words classifier.", get:w=>[w.pred], order:"fixed", vals:Object.keys(MOODS), name:v=>MOODS[v], dot:true},
+ {k:"agree", t:"Me vs. the model", get:w=>[w.pred===w.label?"Model agrees with me":"Model disagrees"], order:"count"},
+ {k:"setting", t:"Setting", note:"Derived from freeform tags. “Unmarked” = no setting tag.", get:w=>w.setting, order:"count"},
+ {k:"rating", t:"Rating", get:w=>[w.rating], order:"fixed", vals:["General Audiences","Teen And Up Audiences","Not Rated"]},
+ {k:"category", t:"Relationship category", get:w=>w.category, order:"count"},
+ {k:"rel_kind", t:"Romantic or platonic", get:w=>w.rel_kind, order:"count"},
+ {k:"relationship", t:"Pairing", ph:"Find a pairing…", get:w=>w.relationship, order:"count", search:true, limit:8},
+ {k:"characters", t:"Characters", ph:"Find a character…", get:w=>w.characters, order:"count", search:true, limit:8},
+ {k:"tags", t:"Tags", ph:"Find a tag…", get:w=>w.tags, order:"count", search:true, limit:8},
+ {k:"length", t:"Length", get:w=>[w.length], order:"fixed", vals:["Under 1k words","1k–2k words","2k–3k words","3k+ words"]},
+ {k:"popularity", t:"Popularity", get:w=>[w.popularity], order:"fixed", vals:["Under 50 kudos","50–249 kudos","250–999 kudos","1,000+ kudos"]},
+ {k:"year", t:"Year published", get:w=>[w.year], order:"desc", limit:8},
+];
+
+let W = [], idx = null, CV = 0;
+const sel = {}; FACETS.forEach(f => sel[f.k] = new Set());
+const ui = {open:{}, more:{}, fsq:{}, mode:"shelf"};
+FACETS.forEach((f,i) => ui.open[f.k] = i < 4);
+let query = "", scores = null, view = [], cur = -1;
+const $ = id => document.getElementById(id);
+// never show the raw collection size; say "all" instead
+const nStories = n => n === W.length ? "Every story" : `${n} ${n===1?"story":"stories"}`;
+
+// ---------- BM25, same tokenizer and formula as the BM25 notebook ----------
+const TOKEN_RE = /[a-z0-9]+(?:'[a-z]+)?/g;
+const tokenize = s => String(s).toLowerCase().match(TOKEN_RE) || [];
+function buildIndex(){
+  const post = new Map(), len = new Float64Array(W.length);
+  W.forEach((w,i) => {
+    const tf = new Map();
+    for (const t of tokenize("Work Text: " + w.paras.join(" "))) tf.set(t,(tf.get(t)||0)+1);
+    let n = 0; for (const [t,c] of tf){ n += c; if(!post.has(t)) post.set(t,[[],[]]); const p = post.get(t); p[0].push(i); p[1].push(c); }
+    len[i] = n;
+  });
+  return {post, len, avg: len.reduce((a,b)=>a+b,0) / W.length, N:W.length};
+}
+const idf = t => { const p = idx.post.get(t); return p ? Math.log(idx.N / p[0].length) : 0; };
+function bm25(q, k1=1.2, b=0.75){
+  const s = new Float64Array(idx.N);
+  for (const t of new Set(tokenize(q))){
+    const p = idx.post.get(t); if(!p) continue; const v = idf(t);
+    for (let j=0;j<p[0].length;j++){ const d=p[0][j], tf=p[1][j];
+      s[d] += v * (tf*(k1+1)) / (tf + k1*(1-b+b*idx.len[d]/idx.avg)); }
+  }
+  return s;
+}
+function hiRe(q){
+  const ts = [...new Set(tokenize(q))].filter(t => idf(t) > 0.9);
+  return ts.length ? new RegExp("\\b(" + ts.map(t=>t.replace(/[^a-z0-9']/g,"")).join("|") + ")\\b","gi") : null;
+}
+function snippet(w, q){
+  const ts = [...new Set(tokenize(q))].filter(t=>idx.post.has(t)).sort((a,b)=>idf(b)-idf(a));
+  const text = w.paras.join(" ");
+  for (const t of ts){ if (idf(t) < 0.9) break;
+    const m = new RegExp("\\b"+t+"\\b","i").exec(text);
+    if (m){ const st = Math.max(0, m.index-80); let h = esc(text.slice(st, st+230)); const re = hiRe(q); if (re) h = h.replace(re, "<mark>$1</mark>");
+      return (st?"…":"") + h + "…"; }
+  }
+  return esc(text.slice(0,200)) + "…";
+}
+
+// ---------- filtering ----------
+const passes = (w, skip) => FACETS.every(f => f.k===skip || !sel[f.k].size || f.get(w).some(v => sel[f.k].has(v)));
+const baseIds = () => W.map((_,i)=>i).filter(i => !scores || scores[i] > 0);
+const anyFilter = () => FACETS.some(f=>sel[f.k].size);
+
+function render(){
+  const base = baseIds();
+  view = base.filter(i => passes(W[i]));
+  const s = $("sort").value;
+  const by = {
+    rel: (a,b)=> scores ? scores[b]-scores[a] : W[b].kudos-W[a].kudos,
+    kudos:(a,b)=>W[b].kudos-W[a].kudos, hits:(a,b)=>W[b].hits-W[a].hits,
+    new:(a,b)=>W[b].published.localeCompare(W[a].published), old:(a,b)=>W[a].published.localeCompare(W[b].published),
+    title:(a,b)=>W[a].title.localeCompare(W[b].title), conf:(a,b)=>W[a].pred_conf-W[b].pred_conf };
+  view.sort(by[s]);
+  renderFacets(base); renderChips(); renderList();
+}
+
+function renderFacets(base){
+  const out = FACETS.map(f => {
+    const pool = base.filter(i => passes(W[i], f.k));
+    const cnt = new Map();
+    for (const i of pool) for (const v of new Set(f.get(W[i]))) cnt.set(v,(cnt.get(v)||0)+1);
+    let vals;
+    if (f.order==="fixed") vals = f.vals.slice();
+    else { vals = [...new Set(W.flatMap(f.get))];
+      if (f.order==="desc") vals.sort((a,b)=>b.localeCompare(a));
+      else vals.sort((a,b)=>(cnt.get(b)||0)-(cnt.get(a)||0) || a.localeCompare(b)); }
+    const fq = (ui.fsq[f.k]||"").toLowerCase();
+    if (fq) vals = vals.filter(v => v.toLowerCase().includes(fq));
+    if (f.order!=="fixed") vals = vals.filter(v => cnt.get(v) || sel[f.k].has(v));
+    vals.sort((a,b)=> (sel[f.k].has(b)-sel[f.k].has(a)));
+    const shown = vals.slice(0, f.limit && !ui.more[f.k] ? f.limit : Infinity);
+    const rows = shown.map(v => {
+      const on = sel[f.k].has(v), c = cnt.get(v)||0, nm = f.name?f.name(v):v;
+      return `<button class="opt${on?" on":""}${!c&&!on?" zero":""}" data-f="${f.k}" data-v="${esc(v)}" aria-pressed="${on}">
+        <span class="bx"></span>${f.dot?`<span class="dot" style="background:${mc(v)}"></span>`:""}
+        <span class="nm" title="${esc(nm)}">${esc(nm)}</span><span class="ct">${c}</span></button>`;}).join("");
+    const more = vals.length > shown.length ? `<button class="more" data-more="${f.k}">Show all ${vals.length}</button>`
+      : (f.limit && ui.more[f.k] && vals.length > f.limit ? `<button class="more" data-more="${f.k}">Show fewer</button>` : "");
+    const n = sel[f.k].size;
+    return `<div class="fg${ui.open[f.k]?"":" closed"}"><button data-tog="${f.k}" aria-expanded="${!!ui.open[f.k]}"><span class="lbl">${esc(f.t)}</span> <small>${n?n+" selected":(ui.open[f.k]?"close":"open")}</small></button>
+      <div class="body">${f.note?`<p class="note">${esc(f.note)}</p>`:""}
+      ${f.search?`<input class="fs" data-fs="${f.k}" placeholder="${esc(f.ph)}" value="${esc(ui.fsq[f.k]||"")}">`:""}
+      ${rows || `<p class="note">No matches.</p>`}${more}</div></div>`;
+  }).join("");
+  const box = $("facets"), fsFocus = document.activeElement?.dataset?.fs, caret = document.activeElement?.selectionStart, st = $("side").scrollTop;
+  box.innerHTML = out; $("side").scrollTop = st;
+  if (fsFocus){ const el = box.querySelector(`[data-fs="${fsFocus}"]`); el.focus(); el.setSelectionRange(caret,caret); }
+}
+
+function renderChips(){
+  const ch = [];
+  if (query) ch.push(`<button class="chip x" data-cq="1"><b>Search</b> ${esc(query.length>40?query.slice(0,40)+"…":query)}</button>`);
+  FACETS.forEach(f => sel[f.k].forEach(v => ch.push(`<button class="chip x" data-f="${f.k}" data-v="${esc(v)}"><b>${esc(f.t)}</b> ${esc(f.name?f.name(v):v)}</button>`)));
+  if (ch.length > 1) ch.push(`<button class="chip clear" id="clearall">Clear all</button>`);
+  $("chips").innerHTML = ch.join("");
+  const sub = query ? (scores && baseIds().length < W.length ? `${baseIds().length} contain a query word · ` : "") + "best match first" : (anyFilter() ? "filters on" : "shelved by mood, most-loved first");
+  $("count").innerHTML = `${nStories(view.length)}<small>${sub}</small>`;
+}
+
+// ---------- shelves ----------
+const PAL = {
+ "romance":["#e8899e","#f4adbb","#d26a84","#c48aa3","#f2b6a6","#e07a8f"],
+ "angst":["#4f6fa3","#6a8cc0","#3d5888","#7186ad","#5576b0","#2f4a75"],
+ "comedy":["#e6b450","#f2cc72","#d69e36","#eec07f","#dcae5e","#f5d995"],
+ "family":["#9bb95c","#b4cd7d","#7f9e48","#8fae6e","#c2d690","#6f8f45"],
+ "conflict":["#c9654c","#dd8064","#ad4f3b","#c47a62","#e09478","#963f30"],
+ "character-focused":["#8e7cc3","#a998d6","#7464ad","#9b88bf","#b9abe0","#64569a"]};
+const light = hx => { const n = parseInt(hx.slice(1),16); return (0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255)) > 168; };
+function spine(i){
+  const w = W[i], h = hash(w.id), pal = PAL[w.label];
+  const bc = pal[(h >>> 3) % pal.length];
+  const ht = 128 + h % 50, wd = 28 + (h >>> 7) % 14 + Math.min(6, Math.round(w.kudos/500));
+  const st = " s" + ((h >>> 11) % 5), lean = (h % 19 === 0) ? " lean" : "";
+  const sc = light(bc) ? "#2b1a14" : "#fffaf0";
+  return `<div class="slot"><button class="book${st}${lean}" data-open="${i}" data-tip="${i}" style="height:${ht}px;width:${wd}px;--bc:${bc};--sc:${sc}" aria-label="${esc(w.title)} by ${esc(w.author||"Anonymous")}, ${esc(MOODS[w.label])}">
+    <span>${esc(w.title)}</span>${st===" s3"?"<em></em>":""}${w.kudos>=1000?"<i>★</i>":""}</button></div>`;
+}
+const PLANT = `<div class="slot" aria-hidden="true"><svg class="plant" viewBox="0 0 16 20">
+ <rect x="7" y="2" width="2" height="2" fill="#5a8a32"/><rect x="4" y="4" width="3" height="2" fill="#8cc152"/><rect x="9" y="3" width="3" height="2" fill="#8cc152"/>
+ <rect x="2" y="6" width="3" height="2" fill="#5a8a32"/><rect x="6" y="5" width="4" height="3" fill="#7fb24a"/><rect x="10" y="6" width="3" height="2" fill="#5a8a32"/>
+ <rect x="4" y="8" width="3" height="2" fill="#8cc152"/><rect x="9" y="8" width="3" height="2" fill="#8cc152"/><rect x="7" y="8" width="2" height="5" fill="#5a8a32"/>
+ <rect x="12" y="9" width="2" height="2" fill="#7fb24a"/><rect x="13" y="11" width="2" height="2" fill="#5a8a32"/>
+ <rect x="2" y="12" width="12" height="3" fill="#2b1a14"/><rect x="3" y="12.5" width="10" height="2" fill="#d9768a"/>
+ <rect x="3" y="15" width="10" height="5" fill="#2b1a14"/><rect x="4" y="15" width="8" height="4.5" fill="#e8899e"/><rect x="10" y="15" width="2" height="4.5" fill="#c45f75"/><rect x="5" y="16" width="1" height="2" fill="#ffffff70"/>
+ <rect x="14" y="13" width="1" height="3" fill="#5a8a32"/><rect x="14" y="16" width="2" height="2" fill="#7fb24a"/></svg></div>`;
+function renderShelves(){
+  const grouped = !query && $("sort").value === "rel";
+  let html = "";
+  if (grouped){
+    for (const m of Object.keys(MOODS)){
+      const ids = view.filter(i => W[i].label === m); if (!ids.length) continue;
+      html += `<div class="shelf"><div class="plaque"><span class="dot" style="background:${mc(m)}"></span>${esc(MOODS[m])} <small>${ids.length}</small></div><div class="row">${ids.map(spine).join("")}${html?"":PLANT}</div></div>`;
+    }
+  } else {
+    html = `<div class="shelf"><div class="plaque">${query?"Best matches, left to right":"Sorted by " + esc($("sort").selectedOptions[0].text.toLowerCase())}</div><div class="row">${view.map(spine).join("")}${PLANT}</div></div>`;
+  }
+  const legend = Object.keys(MOODS).map(m=>`<span><span class="dot" style="background:${mc(m)}"></span>${esc(MOODS[m])}</span>`).join("") + `<span>★ 1,000+ kudos</span><span>Hover a spine for details, click to read</span>`;
+  return `<div class="case">${html}</div><div class="legend">${legend}</div>`;
+}
+function tipHtml(i){
+  const w = W[i];
+  return `<h4>${esc(w.title)}</h4><div class="by">by ${esc(w.author||"Anonymous")} · ${esc(w.published.slice(0,4))} · ♥ ${fmt(w.kudos)}</div>
+   <div class="meta" style="margin:6px 0"><span class="tg mood ${w.label}" style="--mc:${mc(w.label)}">${esc(MOODS[w.label])}</span>${w.pred!==w.label?`<span class="tg pred" style="--pc:${mc(w.pred)}">model: ${esc(MOODS[w.pred])}</span>`:""}${w.setting[0]!=="Unmarked"?`<span class="tg">${esc(w.setting[0])}</span>`:""}</div>
+   <div class="pair">${esc(w.relationship[0] || w.characters.slice(0,3).join(", ") || "No pairing listed")}</div>
+   ${query?`<p class="snip" style="margin-top:6px">${snippet(w,query)}</p>`:""}`;
+}
+function showTip(el){
+  const t = $("tip"); t.innerHTML = tipHtml(+el.dataset.tip); t.style.display = "block";
+  const r = el.getBoundingClientRect(), tw = t.offsetWidth, th = t.offsetHeight;
+  let x = r.right + 10; if (x + tw > innerWidth - 8) x = r.left - tw - 10; if (x < 8) x = 8;
+  let y = r.top + r.height/2 - th/2; y = Math.max(8, Math.min(innerHeight - th - 8, y));
+  t.style.left = x + "px"; t.style.top = y + "px";
+}
+const hideTip = () => { $("tip").style.display = "none"; };
+
+// ---------- cards ----------
+function card(i){
+  const w = W[i];
+  const pair = w.relationship[0] || (w.characters.slice(0,3).join(", ") || "No pairing listed");
+  const tags = w.tags.filter(t=>!/^(one[- ]?shot|short one shot|complete)$/i.test(t)).slice(0,3);
+  return `<button class="card" data-open="${i}" style="--mc:${mc(w.label)};--pc:${mc(w.pred)}">
+    <h3>${esc(w.title)}</h3><div class="by">by ${esc(w.author||"Anonymous")} · ${esc(w.published.slice(0,4))}</div>
+    <div class="meta"><span class="tg mood ${w.label}">${esc(MOODS[w.label])}</span>${w.pred!==w.label?`<span class="tg pred" title="Model's guess">model: ${esc(MOODS[w.pred])}</span>`:""}<span class="tg">${esc(w.rating.replace(" Audiences","").replace("And Up","& Up"))}</span>${w.setting[0]!=="Unmarked"?`<span class="tg">${esc(w.setting[0])}</span>`:""}</div>
+    <div class="pair">${esc(pair)}</div>
+    ${query?`<p class="snip">${snippet(w,query)}</p>`:`<div class="meta">${tags.map(t=>`<span class="tg">${esc(t)}</span>`).join("")}</div>`}
+    <div class="stats"><span>${fmt(w.words)} words</span><span>♥ ${fmt(w.kudos)}</span><span>${fmt(w.hits)} hits</span>${scores?`<span class="score">BM25 ${scores[i].toFixed(2)}</span>`:""}</div>
+  </button>`;
+}
+let shownN = 60;
+function renderList(){
+  const L = $("list"); hideTip();
+  if (!view.length){ L.innerHTML = `<div class="empty"><h3>This shelf is empty</h3>${query?"No story matches this search together with these filters. ":""}Try removing a filter${query?" or rewording the search":""}.</div>`; return; }
+  if (ui.mode === "shelf"){ L.innerHTML = renderShelves(); return; }
+  L.innerHTML = `<div class="cards">${view.slice(0,shownN).map(card).join("")}</div>` +
+    (view.length>shownN?`<div style="text-align:center;margin-top:18px"><button class="btn" id="lm">Show more (${view.length-shownN} left)</button></div>`:"");
+}
+
+// ---------- reader ----------
+let fz = 18; try { fz = +localStorage.getItem("fz") || 18; } catch(e){}
+function openReader(i, list){
+  hideTip();
+  if (list) view = list;
+  cur = view.indexOf(i); if (cur<0){ view = [i]; cur = 0; }
+  const w = W[i], re = query ? hiRe(query) : null;
+  const paras = w.paras.map(p => { let h = esc(p); if (re) h = h.replace(re,"<mark>$1</mark>"); return `<p>${h}</p>`; }).join("");
+  const probs = Object.entries(w.probs).sort((a,b)=>b[1]-a[1]).map(([c,p]) =>
+    `<div class="prow"><span>${esc(MOODS[c])}${c===w.label?" ✓":""}</span><span class="ptrack"><i style="width:${(p*100).toFixed(1)}%;background:${mc(c)}"></i></span><span style="text-align:right">${Math.round(p*100)}%</span></div>`).join("");
+  const agree = w.pred===w.label;
+  const tagBtns = (arr, k) => arr.map(t=>`<button class="tg" data-jump="${k}" data-v="${esc(t)}">${esc(t)}</button>`).join("");
+  $("rbody").innerHTML = `
+   <article style="--mc:${mc(w.label)}"><div class="ribbon"></div><h2 class="rtitle">${esc(w.title)}</h2>
+    <div class="rby">by ${esc(w.author||"Anonymous")} · published ${esc(w.published)} · ${fmt(w.words)} words · ${esc(w.chapters)} chapters</div>
+    <div class="text" style="--fz:${fz}px">${paras}</div><div class="end">✦ ✦ ✦</div></article>
+   <div class="side">
+    <div class="box"><h4>Mood</h4>
+      <p class="verdict">I shelved this under <b style="color:${mc(w.label)}">${esc(MOODS[w.label])}</b>. The model ${agree?"agrees":`would have shelved it under <b style="color:${mc(w.pred)}">${esc(MOODS[w.pred])}</b>`} (${Math.round(w.pred_conf*100)}% sure).</p>${probs}</div>
+    <div class="box"><h4>Pairing</h4><div class="tagl">${tagBtns(w.relationship,"relationship")||'<span class="by">None tagged</span>'}</div>
+      <h4 style="margin-top:12px">Characters</h4><div class="tagl">${tagBtns(w.characters,"characters")||'<span class="by">None tagged</span>'}</div></div>
+    <div class="box"><h4>Details</h4><dl>
+      <dt>Rating</dt><dd>${esc(w.rating)}</dd><dt>Category</dt><dd>${esc(w.category.join(", "))}</dd><dt>Setting</dt><dd>${esc(w.setting.join(", "))}</dd>
+      <dt>Kudos</dt><dd>${fmt(w.kudos)}</dd><dt>Hits</dt><dd>${fmt(w.hits)}</dd><dt>Bookmarks</dt><dd>${fmt(w.bookmarks)}</dd><dt>Comments</dt><dd>${fmt(w.comments)}</dd>
+      ${scores?`<dt>BM25 score</dt><dd>${scores[i].toFixed(3)}</dd>`:""}</dl>
+      <p style="margin:10px 0 0"><a class="ao3" href="https://archiveofourown.org/works/${encodeURIComponent(w.id)}" target="_blank" rel="noopener">Read it on AO3 ↗</a> <span class="by">work ${esc(w.id)}</span></p></div>
+    <div class="box"><h4>Tags</h4><div class="tagl">${tagBtns(w.tags,"tags")}</div><p class="by" style="margin:8px 0 0;font-size:12px">Click any tag, pairing or character to find more stories like it.</p></div>
+   </div>`;
+  $("rpos").textContent = view.length === W.length ? "" : `${cur+1} of ${view.length}`;
+  $("rprev").disabled = cur<=0; $("rnext").disabled = cur>=view.length-1;
+  const rd = $("rd"); rd.classList.add("open"); rd.scrollTop = 0; document.body.style.overflow="hidden";
+  const m = rd.querySelector(".text mark"); if (m) setTimeout(()=>m.scrollIntoView({block:"center"}), 30);
+  $("rx").focus();
+}
+function closeReader(){ $("rd").classList.remove("open"); document.body.style.overflow=""; }
+function setFz(d){ fz = Math.min(26, Math.max(14, fz+d)); try{localStorage.setItem("fz",fz)}catch(e){}; const t=document.querySelector("#rd .text"); if(t) t.style.setProperty("--fz",fz+"px"); }
+
+// ---------- quiz: mood + characters + setting + popularity + BM25 vibe ----------
+const QUIZ = [
+ {k:"mood", h:"What are you in the mood for?", opts:[
+   ["romance","Butterflies","Pining, first kisses, swooning"],["angst","A good cry","Bring the tissues"],
+   ["comedy","Something silly","I want to laugh out loud"],["family","Warm and fuzzy","Found family, cosy moments"],
+   ["conflict","High stakes","Duels, fights, big drama"],["character-focused","Inside someone’s head","A deep dive into one character"]]},
+ {k:"who", h:"Who do you want to spend time with?", opts:[
+   ["harry potter","Harry",""],["hermione granger","Hermione",""],["draco malfoy","Draco",""],
+   ["marauders","The Marauders","James, Sirius, Remus, Peter"],["severus snape","Snape",""],["regulus black","Regulus",""],["","Surprise me","Anyone at all"]]},
+ {k:"when", h:"When should it take place?", opts:[
+   ["Marauders Era","The Marauders’ school days","The 1970s"],["Hogwarts years","Harry’s years at Hogwarts",""],
+   ["Post-War / Adult","After the war","Grown-up lives"],["Muggle / Modern AU","No magic, modern world","Coffee shops and college"],
+   ["Canon Divergence / AU","What if…?","Things went differently"],["","Anywhere","I’m not picky"]]},
+ {k:"pop", h:"Crowd favourite or hidden gem?", opts:[
+   ["fav","A crowd favourite","Lots of kudos"],["gem","A hidden gem","Under-loved stories"],["","Doesn’t matter",""]]},
+ {k:"vibe", h:"Describe your perfect scene in a few words.", text:true},
+];
+let qa = {}, qstep = 0, qres = [];
+const MARAUDERS = ["james potter","sirius black","remus lupin","peter pettigrew"];
+function quizRender(){
+  const step = QUIZ[qstep], dots = QUIZ.map((_,j)=>`<i class="${j<=qstep?"on":""}"></i>`).join("");
+  let body;
+  if (step.text) body = `<form class="qtext" id="qtf"><input id="qv" placeholder="rainy library, first kiss, a prank gone wrong…" value="${esc(qa.vibe||"")}" aria-label="Describe your scene"><button class="go" type="submit">Pull my book</button></form><p class="by" style="margin:10px 0 0">Optional. We search every word of every story for it.</p>`;
+  else body = `<div class="qopts">${step.opts.map(([v,l,s])=>`<button class="qo" data-qa="${esc(v)}" style="${step.k==="mood"?`--qc:${mc(v)}`:""}">${step.k==="mood"?'<span class="sw"></span>':""}<span>${esc(l)}${s?`<small>${esc(s)}</small>`:""}</span></button>`).join("")}</div>`;
+  $("qin").innerHTML = `<p class="qstep">Question ${qstep+1} of ${QUIZ.length}</p><h2 class="qh">${esc(step.h)}</h2>${body}
+   <div class="qnav"><button id="qback" ${qstep?"":"style='visibility:hidden'"}>‹ Back</button><div class="pdots">${dots}</div>${step.text?`<button id="qskip">Skip ›</button>`:"<span></span>"}</div>`;
+  const f = $("qin").querySelector(".qo, #qv"); if (f) f.focus();
+}
+function quizScore(){
+  const bm = qa.vibe && tokenize(qa.vibe).length ? bm25(qa.vibe) : null;
+  const bmax = bm ? Math.max(...bm) || 1 : 1;
+  const kmax = Math.log1p(Math.max(...W.map(w=>w.kudos)));
+  return W.map((w,i) => {
+    const why = []; let s = Math.random()*0.35;
+    if (qa.mood){ const p = w.probs[qa.mood]||0; s += 3*p + (w.label===qa.mood?2.5:0);
+      if (w.label===qa.mood) why.push(`Shelved under ${MOODS[qa.mood]}`); else if (p>0.3) why.push(`The model reads it as ${Math.round(p*100)}% ${MOODS[qa.mood]}`); }
+    if (qa.who){ const ch = w.characters.map(c=>c.toLowerCase());
+      const hit = qa.who==="marauders" ? ch.some(c=>MARAUDERS.some(m=>c.includes(m))) || w.tags.some(t=>/marauder/i.test(t)) : ch.some(c=>c.includes(qa.who));
+      if (hit){ s += 2; why.push(qa.who==="marauders"?"Features the Marauders":`Features ${QUIZ[1].opts.find(o=>o[0]===qa.who)[1]}`); } }
+    if (qa.when && w.setting.includes(qa.when)){ s += 1.5; why.push(QUIZ[2].opts.find(o=>o[0]===qa.when)[1]); }
+    const kp = Math.log1p(w.kudos)/kmax;
+    if (qa.pop==="fav"){ s += 1.5*kp; if (w.kudos>=500) why.push(`Loved: ♥ ${fmt(w.kudos)}`); }
+    if (qa.pop==="gem"){ s += 1.5*(1-kp); if (w.kudos<100) why.push("A hidden gem"); }
+    if (bm && bm[i]>0){ s += 3*bm[i]/bmax; if (bm[i]/bmax>0.4) why.push(`Matches “${qa.vibe}”`); }
+    return {i, s, why};
+  }).sort((a,b)=>b.s-a.s);
+}
+function quizResult(){
+  qres = quizScore(); showMatch(0);
+}
+function showMatch(k){
+  const r = qres[k], w = W[r.i];
+  const others = W.filter((_,j)=>j!==r.i).sort(()=>Math.random()-.5).slice(0,6);
+  const books = [...others.slice(0,3), null, ...others.slice(3)].map(o => o ? `<div class="book" style="--bc:${mc(o.label)};--sc:#fff"></div>` :
+    `<div class="book hero" style="--bc:${mc(w.label)};--sc:${w.label==="comedy"||w.label==="family"?"#2b1a14":"#fff"}"><span>${esc(w.title)}</span></div>`).join("");
+  const alts = qres.slice(k+1,k+3).map(a=>`<button data-qopen="${a.i}"><span class="dot" style="background:${mc(W[a.i].label)}"></span><span><b>${esc(W[a.i].title)}</b><br><span class="by">${esc(MOODS[W[a.i].label])} · ${esc(W[a.i].relationship[0]||W[a.i].characters.slice(0,2).join(", "))}</span></span></button>`).join("");
+  $("qin").innerHTML = `<p class="qstep">The librarian pulled this one for you</p>
+   <div class="pull" aria-hidden="true">${books}</div>
+   <div class="match"><h3>${esc(w.title)}</h3><div class="by">by ${esc(w.author||"Anonymous")} · ${esc(w.relationship[0]||w.characters.slice(0,3).join(", ")||"No pairing listed")} · ${fmt(w.words)} words</div>
+    <div class="why">${(r.why.length?r.why:["A lucky pull"]).map(x=>`<span>${esc(x)}</span>`).join("")}</div>
+    <p class="snip">${esc(w.paras[0].slice(0,220))}…</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="go" data-qopen="${r.i}">Start reading</button><button class="btn" id="qagain">${k<5?"Pull another":"Start over"}</button><button class="btn" id="qretake">Retake quiz</button></div></div>
+   ${alts?`<p class="qstep" style="margin-top:14px">Also on your shelf</p><div class="alts">${alts}</div>`:""}`;
+  $("qagain").onclick = () => k<5 ? showMatch(k+1) : openQuiz();
+}
+function openQuiz(){ qa = {}; qstep = 0; $("qz").classList.add("open"); document.body.style.overflow="hidden"; quizRender(); }
+function closeQuiz(){ $("qz").classList.remove("open"); if (!$("rd").classList.contains("open")) document.body.style.overflow=""; }
+$("qin").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.qa !== undefined){ qa[QUIZ[qstep].k] = b.dataset.qa; qstep++; quizRender(); }
+  else if (b.id==="qback"){ qstep--; quizRender(); }
+  else if (b.id==="qskip"){ qa.vibe = ""; quizResult(); }
+  else if (b.id==="qretake"){ openQuiz(); }
+  else if (b.dataset.qopen){ const i = +b.dataset.qopen; closeQuiz(); openReader(i, qres.slice(0,10).map(r=>r.i)); }
+});
+$("qin").addEventListener("submit", e => { e.preventDefault(); qa.vibe = $("qv").value.trim(); quizResult(); });
+$("qopen").addEventListener("click", openQuiz);
+$("qzx").addEventListener("click", closeQuiz);
+$("qz").addEventListener("click", e => { if (e.target.id==="qz") closeQuiz(); });
+
+// ---------- events ----------
+function runSearch(q){ query = q.trim(); scores = query && tokenize(query).length ? bm25(query) : null; if(!scores) query="";
+  $("q").value = query; $("sort").value = "rel"; shownN = 60; render(); }
+function toggle(k,v){ sel[k].has(v) ? sel[k].delete(v) : sel[k].add(v); shownN = 60; render(); }
+function setMode(m){ ui.mode = m; $("vShelf").classList.toggle("on", m==="shelf"); $("vCard").classList.toggle("on", m==="card"); renderList(); }
+
+$("sf").addEventListener("submit", e => { e.preventDefault(); runSearch($("q").value); });
+$("qc").addEventListener("click", () => runSearch(""));
+$("sort").addEventListener("change", render);
+$("vShelf").addEventListener("click", () => setMode("shelf"));
+$("vCard").addEventListener("click", () => setMode("card"));
+$("fb").addEventListener("click", () => $("side").classList.toggle("open"));
+$("rand").addEventListener("click", () => { if(view.length) openReader(view[Math.floor(Math.random()*view.length)]); });
+$("qs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) runSearch(b.dataset.q); });
+document.body.addEventListener("click", e => {
+  const t = e.target.closest("button,[data-open]"); if (!t || t.closest("#qz")) return;
+  if (t.dataset.tog){ ui.open[t.dataset.tog] = !ui.open[t.dataset.tog]; render(); }
+  else if (t.dataset.more){ ui.more[t.dataset.more] = !ui.more[t.dataset.more]; render(); }
+  else if (t.dataset.jump){ sel[t.dataset.jump].add(t.dataset.v); ui.open[t.dataset.jump]=true; closeReader(); render(); window.scrollTo(0,0); }
+  else if (t.dataset.f){ toggle(t.dataset.f, t.dataset.v); }
+  else if (t.dataset.cq){ runSearch(""); }
+  else if (t.id==="clearall"){ FACETS.forEach(f=>sel[f.k].clear()); runSearch(""); }
+  else if (t.id==="lm"){ shownN += 60; renderList(); }
+  else if (t.dataset.open){ openReader(+t.dataset.open); }
+});
+$("list").addEventListener("mouseover", e => { const b = e.target.closest("[data-tip]"); if (b) showTip(b); });
+$("list").addEventListener("mouseout", e => { if (e.target.closest("[data-tip]")) hideTip(); });
+$("list").addEventListener("focusin", e => { const b = e.target.closest("[data-tip]"); if (b) showTip(b); });
+$("list").addEventListener("focusout", hideTip);
+addEventListener("scroll", hideTip, {passive:true});
+$("facets").addEventListener("input", e => { if (e.target.dataset.fs){ ui.fsq[e.target.dataset.fs] = e.target.value; render(); } });
+$("rx").addEventListener("click", closeReader);
+$("rprev").addEventListener("click", () => cur>0 && openReader(view[cur-1]));
+$("rnext").addEventListener("click", () => cur<view.length-1 && openReader(view[cur+1]));
+$("fzm").addEventListener("click", () => setFz(-1));
+$("fzp").addEventListener("click", () => setFz(1));
+document.addEventListener("keydown", e => {
+  if ($("qz").classList.contains("open")){ if (e.key==="Escape") closeQuiz(); return; }
+  if (!$("rd").classList.contains("open")) return;
+  if (e.key==="Escape") closeReader();
+  else if (e.key==="ArrowRight" && cur<view.length-1) openReader(view[cur+1]);
+  else if (e.key==="ArrowLeft" && cur>0) openReader(view[cur-1]);
+});
+
+// ---------- load ----------
+async function load(){
+  const inline = $("data");
+  if (inline) return JSON.parse(inline.textContent);
+  const r = await fetch("data.json"); const rd = r.body.getReader(); const ch = []; let got = 0;
+  for(;;){ const {done,value} = await rd.read(); if (done) break; ch.push(value); got += value.length;
+    $("ld").textContent = `Shelving the stories… ${(got/1048576).toFixed(1)} MB`; }
+  return JSON.parse(new TextDecoder().decode(await new Blob(ch).arrayBuffer()));
+}
+load().then(d => {
+  W = d.works; CV = d.cv_accuracy; idx = buildIndex();
+  $("qs").insertAdjacentHTML("beforeend", TESTQ.map(([id,q]) => `<button data-q="${esc(q)}" title="${esc(q)}">${id}</button>`).join(""));
+  FACETS.find(f=>f.k==="pred").note = `Mood predicted by a bag-of-words classifier, 5-fold cross-validated (accuracy ${Math.round(CV*100)}%).`;
+  render();
+}).catch(err => { $("list").innerHTML = `<div class="empty"><h3>Couldn’t load the stories</h3>${esc(err.message)}. If you opened this file directly, run <code>python -m http.server</code> in this folder and visit localhost:8000, or open standalone.html.</div>`; });
+}
+</script>
+</body>
+</html>
